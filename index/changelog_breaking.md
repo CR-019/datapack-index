@@ -389,6 +389,8 @@ import bool from '../.vitepress/vue/nbt/boolean.vue'
   - <cmd c="setworldspawn"/>现在不止可以在主世界中执行。服务端会在世界出生点执行命令，即使出生点不在主世界。
 - 文本组件
   - 现在尝试使用`run_command`执行<cmd c="say"/>、<cmd c="me"/>、<cmd c="msg"/>、<cmd c="tell"/>、<cmd c="w"/>、<cmd c="teammsg"/>和<cmd c="tm"/>这类署名命令会弹出提示窗，允许玩家复制命令手动执行。
+- 声音事件
+  - 移除了空声音事件<ns t='intentionally_empty'/>。如需要空声音可以尝试以`{sound_id:"",range:0}`代替。
 - 数据组件
   - `block_attacks`组件，受到为0的伤害现在不会触发抵挡行为，不会进入冷却，也不会因抵挡而受到击退。
   - `profile`组件现在有静态和动态两种行为
