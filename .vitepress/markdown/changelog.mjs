@@ -47,6 +47,7 @@ export function useChangelog(md) {
     if (!isChangelog(state.env)) return
 
     const tokens = state.tokens
+    const isNotice = token => token?.level === 0 && /^container_(info|tip|warning|danger|details)_open$/.test(token.type)
     const before = new Map()
     const after = new Map()
     const add = (map, index, html) => map.set(index, (map.get(index) || '') + html)
@@ -68,6 +69,19 @@ export function useChangelog(md) {
         inBody = tokens[i + 1]?.content === '正文'
       }
       if (!inBody) continue
+      if (version && isNotice(token)) {
+        let next = i
+        do {
+          next++
+          while (tokens[next]?.level > 0) next++
+          next++ // Skip the container's closing token.
+        } while (isNotice(tokens[next]))
+        if (tokens[next]?.type === 'heading_open' && tokens[next].tag === 'h3') {
+          close(i)
+          i = next - 1
+          continue
+        }
+      }
       if (token.type === 'heading_open' && token.tag === 'h3') {
         close(i)
         add(before, i, `<details class="changelog-version"${first ? ' open' : ''}><summary class="changelog-version-title">`)

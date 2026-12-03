@@ -200,6 +200,14 @@
         "status": "wont_fix"
     },
     {
+        "id": "313561",
+        "cn_title": "文本组件的show_item悬浮事件中，物品描述会无视tooltip_display的split_lines总是换行",
+        "version": "26.4+",
+        "description": "这意味着悬浮事件和真正的物品描述之间无法统一。无法取消换行也可能导致文本组件和字体工程方面的麻烦。",
+        "title": "The the `show_item` hover event in text components does not respect the `split_lines` boolean in the `tooltip_display` item component",
+        "status": "Confirmed"
+    },
+    {
         "id": "311029",
         "cn_title": "无法在实体谓词的equipment中检查saddle槽位",
         "version": "26.2~26.3",

@@ -18,9 +18,6 @@ import bool from '../.vitepress/vue/nbt/boolean.vue'
 :::danger 又名“升级你的数据包后什么东西会坏掉”
 :::
 
-::: warning ⚠️本文1.21.6以前的部分内容翻译自[misode的“技术性更新日志”页面](https://misode.github.io/changelog)
-:::
-
 ## 前言
 本条目列出所有原版Minecraft各版本更新时所有的破坏性改动，也就是那些如果不加处理会导致数据包或资源包在升级版本后无法正常运行的更新。
 
@@ -33,6 +30,51 @@ import bool from '../.vitepress/vue/nbt/boolean.vue'
 :::
 
 ## 正文
+
+### 26.4
+#### 数据包：
+- 世界
+  - 蜂蜜块现在是完整方块。
+  - 亡灵生物现在默认免疫<ns t='#is_freezing'/>的伤害类型，但僵尸和骷髅可以在细雪中转换为寒冷变种。
+  - 着火的生物现在免疫冰冻。
+  - 现在，冒险模式中，玩家无法点燃TNT或使用弹射物破坏方块；非实体发射的弹射物也无法破坏方块。
+  - 现在，生物群系的分割会精确到方块，而不是4×4的网格。也因此<cmd c='fillbiome'/>现在可以精确到方块。
+- 伤害类型
+  - <ns t='generic_kill'/>（即<cmd c='kill'/>的伤害类型）现在默认被加入了<ns t='#bypasses_cooldown'/>。该伤害现在默认无视受伤后伤害免疫。
+- NBT
+  - 现在从<float t='float'/>类型的字段转换到<int t='int'/>时总会向下取整。
+  - 僵尸类生物的<int t='DrownedConversionTime'/>和<int t='InWaterTime'/>标签现在可能不存在。
+- 文本组件和数据组件
+  - 现在物品的<ns t='lore'/>会自动换行。如果要保持之前的行为，需要额外在<ns t='tooltip_display'/>组件中定义<bool t='split_lines'/>为`false`。
+  - 然而，由于[MC-313561](./misc/bugs.html?bug=313561)，在文本组件的<obj t='hover_event'/>的<obj t='show_item'/>中，显示的物品工具栏会无视<bool t='split_lines'/>，总是换行。
+- 杂项
+  - 移除了<ns t='item_snowball'/>粒子。
+  - 现在服务器会在实体位置同步包发送实体头部的朝向。
+- 标签
+  1. 重命名或拆分了以下实体类型标签并修改了其内容
+    - <ns t='freeze_immune_entity_types'/> -> <ns t='immune_to_freezing'/>。
+    - <ns t='ignores_poison_and_regen'/> 拆分为 <ns t='immune_to_poison'/>和<ns t='immune_to_regeneration'/>。
+- 世界生成
+  1. 多噪声参数列表
+    - 现在如果不同的生物群系有相同的偏移值，则其参数列表中的噪声参数不能全部重叠。
+  2. 已放置的地物
+    - 现在游戏会验证生物群系中已放置的地物在XZ平面内的可能位置。禁止把地物放置到3×3区块以外的位置。
+    - <ns t='cuboid'/>放置修饰器的<nbt :i='["i","o"]' t="xz_size"/>和<nbt :i='["i","o"]' t="y_size"/>的数值不会再被游戏隐形增加1。
+    - <ns t='fixed_placement'/>放置修饰器的<list t='positions'/>现在禁止为空。
+  3. 噪声设置
+    - 移除了<nbt :i='["str","o"]' t="default_block"/>字段。现在总是默认为<ns t='air'/>。使用材料规则代替。
+  4. 材料规则
+    - 现在游戏在应用材料规则前会完全计算完陶瓦岩柱。
+#### Brigadier
+  - 大幅更改了命令解析器的格式与组成形式。如果没有漏洞，应该不会对命令造成影响。
+#### 资源包：
+- 着色器
+  - Vulkan现在是默认的图形API。
+  - 现在主世界天空盒下半部分也会对太阳、月亮和星星等天体应用遮罩
+  1. OIT现在使用基于深度分箱的累积代替基于小波的数学运算。
+    - 重命名`OIT_COEFF_ATTACHMENT_COUNT`为`OIT_TRANSMITTANCE_TARGET_COUNT`。
+    - 移除了`OIT_WAVELET_RANK`和`OIT_COEFF_COUNT`定义。
+    - 移除了`OIT_COEFF_COUNT`，以`OIT_NUMBER_OF_DEPTH_BINS`替代。
 
 ### 26.3
 #### 数据包：
@@ -371,6 +413,10 @@ import bool from '../.vitepress/vue/nbt/boolean.vue'
   - 加入了必选字段`min_format`和`max_format`规定支持的版本。
     - 格式为`[主版本号，次版本号]`。若只填入一个整数则等价于`[主版本号, 0]`。
   - `pack_format`现在是可选的。
+
+
+::: warning 本文1.21.6以前的部分内容翻译自[misode的“技术性更新日志”页面](https://misode.github.io/changelog)
+:::
 
 ### 1.21.6
 #### 数据包：
