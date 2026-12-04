@@ -34,7 +34,7 @@ import bool from '../.vitepress/vue/nbt/boolean.vue'
 ### 26.4
 #### 数据包：
 - 世界
-  - 蜂蜜块现在是完整方块。
+  - 蜂蜜块现在视为拥有完整的[支撑结构](https://zh.minecraft.wiki/w/%E5%88%A4%E5%AE%9A%E7%AE%B1#%E6%96%B9%E5%9D%97%E6%94%AF%E6%92%91%E5%BD%A2%E7%8A%B6)。
   - 亡灵生物现在默认免疫<ns t='#is_freezing'/>的伤害类型，但僵尸和骷髅可以在细雪中转换为寒冷变种。
   - 着火的生物现在免疫冰冻。
   - 现在，冒险模式中，玩家无法点燃TNT或使用弹射物破坏方块；非实体发射的弹射物也无法破坏方块。
@@ -47,6 +47,8 @@ import bool from '../.vitepress/vue/nbt/boolean.vue'
 - 文本组件和数据组件
   - 现在物品的<ns t='lore'/>会自动换行。如果要保持之前的行为，需要额外在<ns t='tooltip_display'/>组件中定义<bool t='split_lines'/>为`false`。
   - 然而，由于[MC-313561](./misc/bugs.html?bug=313561)，在文本组件的<obj t='hover_event'/>的<obj t='show_item'/>中，显示的物品工具栏会无视<bool t='split_lines'/>，总是换行。
+- 声音事件
+  - 移除了空声音事件<ns t='intentionally_empty'/>。如需要空声音可以尝试以`{sound_id:"",range:0}`代替。
 - 杂项
   - 移除了<ns t='item_snowball'/>粒子。
   - 现在服务器会在实体位置同步包发送实体头部的朝向。
@@ -59,7 +61,7 @@ import bool from '../.vitepress/vue/nbt/boolean.vue'
     - 现在如果不同的生物群系有相同的偏移值，则其参数列表中的噪声参数不能全部重叠。
   2. 已放置的地物
     - 现在游戏会验证生物群系中已放置的地物在XZ平面内的可能位置。禁止把地物放置到3×3区块以外的位置。
-    - <ns t='cuboid'/>放置修饰器的<nbt :i='["i","o"]' t="xz_size"/>和<nbt :i='["i","o"]' t="y_size"/>的数值不会再被游戏隐形增加1。
+    - <ns t='cuboid'/>放置修饰器的<nbt :i='["i","o"]' t="xz_size"/>和<nbt :i='["i","o"]' t="y_size"/>的数值不会再被游戏隐性增加1。
     - <ns t='fixed_placement'/>放置修饰器的<list t='positions'/>现在禁止为空。
   3. 噪声设置
     - 移除了<nbt :i='["str","o"]' t="default_block"/>字段。现在总是默认为<ns t='air'/>。使用材料规则代替。
@@ -389,8 +391,6 @@ import bool from '../.vitepress/vue/nbt/boolean.vue'
   - <cmd c="setworldspawn"/>现在不止可以在主世界中执行。服务端会在世界出生点执行命令，即使出生点不在主世界。
 - 文本组件
   - 现在尝试使用`run_command`执行<cmd c="say"/>、<cmd c="me"/>、<cmd c="msg"/>、<cmd c="tell"/>、<cmd c="w"/>、<cmd c="teammsg"/>和<cmd c="tm"/>这类署名命令会弹出提示窗，允许玩家复制命令手动执行。
-- 声音事件
-  - 移除了空声音事件<ns t='intentionally_empty'/>。如需要空声音可以尝试以`{sound_id:"",range:0}`代替。
 - 数据组件
   - `block_attacks`组件，受到为0的伤害现在不会触发抵挡行为，不会进入冷却，也不会因抵挡而受到击退。
   - `profile`组件现在有静态和动态两种行为
