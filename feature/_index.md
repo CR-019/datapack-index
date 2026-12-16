@@ -39,13 +39,20 @@ pageClass: h2-no-border
 ### 🌟最新
 
 <JournalIndex
-    cover="./archive/202611/_asset/cover-placeholder.png"
-    :coverLink="'./index/202611'"
+    cover="./archive/202612/_asset/cover-placeholder.png"
+    :coverLink="'./index/202612'"
 />
 
 <ColorLine />
 
 ### 往期
+
+<JournalIndex
+    cover="./archive/202611/_asset/cover-placeholder.png"
+    :coverLink="'https://www.bilibili.com/video/BV1Qp1DzbExa/'"
+/>
+
+---
 
 <JournalIndex
     cover="./cover/2026/10.png"

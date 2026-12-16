@@ -1,0 +1,58 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\input{chip8style}
+
+\begin{document}
+\begin{tikzpicture}
+
+  % Subtle dashed boundary for Minecraft runtime
+  \fill[bgSoft, rounded corners=3pt] (3.30, -0.92) rectangle (11.60, 3.18);
+  \draw[ruleGray, dashed, line width=0.7pt, rounded corners=3pt] (3.30, -0.92) rectangle (11.60, 3.18);
+  \node[font=\sffamily\scriptsize, text=inkLight, anchor=north east] at (11.45, 3.08)
+    {Minecraft 26.3 Server (DP121)};
+
+  % Left column (external inputs)
+  \node[boxBlue, minimum width=2.35cm, minimum height=0.95cm] (cart) at (1.20, 2.10) {
+    \textbf{ROM Cartridge}\\
+    {\scriptsize\color{acadBlue}\texttt{.ch8} image}
+  };
+
+  \node[boxSoft, minimum width=2.35cm, minimum height=0.95cm] (keys) at (1.20, 0.0) {
+    \textbf{Player Input}\\
+    {\scriptsize\color{inkMid}Seats / Keypad}
+  };
+
+  % Middle column (state & VM)
+  \node[box, minimum width=2.95cm, minimum height=1.02cm] (ram) at (5.20, 2.10) {
+    \textbf{Guest RAM \& State}\\
+    {\scriptsize\color{inkMid}\texttt{chip8:state cpu}}
+  };
+
+  \node[boxTeal, minimum width=2.95cm, minimum height=1.02cm] (cpu) at (5.20, 0.0) {
+    \textbf{CHIP-8 VM}\\
+    {\scriptsize\color{acadTeal}\texttt{VM.dispatch}}
+  };
+
+  % Right column (framebuffer & display)
+  \node[boxAmber, minimum width=2.95cm, minimum height=1.02cm] (frame) at (9.75, 2.10) {
+    \textbf{Framebuffer (256 B)}\\
+    {\scriptsize\color{acadAmber}\texttt{frame} $\cdot$ \texttt{dirty} $\cdot$ \texttt{shown}}
+  };
+
+  \node[box, fill=pixOn, draw=pixOn, text=white, minimum width=2.95cm, minimum height=1.02cm] (rows) at (9.75, 0.0) {
+    \textbf{32 $\times$ \texttt{text\_display}}\\
+    {\scriptsize\color{bgMuted}64$\times$32 world screen}
+  };
+
+  % Edges
+  \draw[edge] (cart.east) -- node[above=2pt, ann] {load 4\,KiB} (ram.west);
+  \draw[edge] (keys.east) -- node[above=2pt, ann] {\texttt{keys[16]}} (cpu.west);
+
+  \draw[edge] ([xshift=-0.35cm]ram.south) -- node[left=2.5pt, ann] {fetch 2\,B} ([xshift=-0.35cm]cpu.north);
+  \draw[edgeMuted] ([xshift=0.35cm]cpu.north) -- node[right=2.5pt, ann] {writeback} ([xshift=0.35cm]ram.south);
+
+  \draw[edge] (cpu.east) -- ++(0.75, 0) |- node[pos=0.25, right=2.5pt, ann] {\texttt{Dxyn}} (frame.west);
+  \draw[edge] (frame.south) -- node[right=2.5pt, ann] {\texttt{View.flush}} (rows.north);
+
+  \drawCardBackdrop[8pt]
+\end{tikzpicture}
+\end{document}

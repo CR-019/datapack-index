@@ -1,0 +1,86 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\input{chip8style}
+
+\begin{document}
+\begin{tikzpicture}
+
+  \def\bc{0.48}
+  \def\bx{1.85}
+  \def\by{1.20}
+
+  % Byte column headers
+  \node[ann, text=acadBlue] at (\bx + 4*\bc, 1.54) {\texttt{byte col} (px 0..7)};
+  \node[ann, text=acadTeal] at (\bx + 8*\bc + 0.30 + 4*\bc, 1.54) {\texttt{byte col + 1} (px 8..15)};
+
+  % Row labels
+  \node[codeSm, anchor=east] at (\bx - 0.16, \by - 0.22) {0xF0 at x=6};
+  \node[codeSm, anchor=east] at (\bx - 0.16, \by - 0.90) {split mask};
+
+  % Top row: 0xF0 placed starting at x = 6
+  \foreach \c in {0,...,7} {
+    \pgfmathsetmacro{\px}{\bx + \c*\bc}
+    \ifnum\c<6
+      \fill[bgMuted] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \draw[ruleGray, line width=0.5pt] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \node[font=\ttfamily\scriptsize, text=inkLight] at (\px+0.5*\bc, \by-0.21) {\c};
+    \else
+      \fill[acadBlueFill] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \draw[acadBlue, line width=0.7pt] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \node[font=\ttfamily\bfseries\footnotesize, text=acadBlue] at (\px+0.5*\bc, \by-0.21) {1};
+    \fi
+  }
+
+  % Byte boundary rule
+  \draw[acadRed, line width=0.9pt, dashed] (\bx + 8*\bc + 0.15, \by + 0.14) -- (\bx + 8*\bc + 0.15, \by - 1.24);
+
+  \foreach \c in {0,...,7} {
+    \pgfmathsetmacro{\px}{\bx + 8*\bc + 0.30 + \c*\bc}
+    \ifnum\c<2
+      \fill[acadTealFill] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \draw[acadTeal, line width=0.7pt] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \node[font=\ttfamily\bfseries\footnotesize, text=acadTeal] at (\px+0.5*\bc, \by-0.21) {1};
+    \else\ifnum\c<6
+      \fill[acadTealFill!45!white] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \draw[acadTeal!55!white, line width=0.55pt] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \node[font=\ttfamily\footnotesize, text=inkMid] at (\px+0.5*\bc, \by-0.21) {0};
+    \else
+      \fill[bgMuted] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \draw[ruleGray, line width=0.5pt] (\px, \by-0.42) rectangle (\px+\bc, \by);
+      \pgfmathtruncatemacro{\pix}{\c+8}
+      \node[font=\ttfamily\scriptsize, text=inkLight] at (\px+0.5*\bc, \by-0.21) {\pix};
+    \fi\fi
+  }
+
+  % Bottom row: split left & right bytes
+  \foreach \b [count=\c from 0] in {0,0,0,0,0,0,1,1} {
+    \pgfmathsetmacro{\px}{\bx + \c*\bc}
+    \ifnum\b=1
+      \fill[acadBlueFill] (\px, \by-1.10) rectangle (\px+\bc, \by-0.68);
+      \draw[acadBlue, line width=0.7pt] (\px, \by-1.10) rectangle (\px+\bc, \by-0.68);
+      \node[font=\ttfamily\bfseries\footnotesize, text=acadBlue] at (\px+0.5*\bc, \by-0.89) {1};
+    \else
+      \fill[white] (\px, \by-1.10) rectangle (\px+\bc, \by-0.68);
+      \draw[ruleGray, line width=0.5pt] (\px, \by-1.10) rectangle (\px+\bc, \by-0.68);
+      \node[font=\ttfamily\footnotesize, text=inkLight] at (\px+0.5*\bc, \by-0.89) {0};
+    \fi
+  }
+  \foreach \b [count=\c from 0] in {1,1,0,0,0,0,0,0} {
+    \pgfmathsetmacro{\px}{\bx + 8*\bc + 0.30 + \c*\bc}
+    \ifnum\b=1
+      \fill[acadTealFill] (\px, \by-1.10) rectangle (\px+\bc, \by-0.68);
+      \draw[acadTeal, line width=0.7pt] (\px, \by-1.10) rectangle (\px+\bc, \by-0.68);
+      \node[font=\ttfamily\bfseries\footnotesize, text=acadTeal] at (\px+0.5*\bc, \by-0.89) {1};
+    \else
+      \fill[white] (\px, \by-1.10) rectangle (\px+\bc, \by-0.68);
+      \draw[ruleGray, line width=0.5pt] (\px, \by-1.10) rectangle (\px+\bc, \by-0.68);
+      \node[font=\ttfamily\footnotesize, text=inkLight] at (\px+0.5*\bc, \by-0.89) {0};
+    \fi
+  }
+
+  % Arithmetic annotations
+  \node[codeSm, text=acadBlue] at (\bx + 4*\bc, \by - 1.42) {left = 240 / 64 = 0x03};
+  \node[codeSm, text=acadTeal] at (\bx + 8*\bc + 0.30 + 4*\bc, \by - 1.42) {right = (240 * 4) \% 256 = 0xC0};
+
+  \drawCardBackdrop[8pt]
+\end{tikzpicture}
+\end{document}

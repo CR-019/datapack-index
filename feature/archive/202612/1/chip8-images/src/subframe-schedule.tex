@@ -1,0 +1,37 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\input{chip8style}
+
+\begin{document}
+\begin{tikzpicture}
+
+  \def\tw{10.5}
+
+  % Outer tick t container
+  \fill[bgSoft, rounded corners=2.5pt] (0, 0) rectangle (\tw, 1.62);
+  \draw[acadBlue, line width=0.8pt, rounded corners=2.5pt] (0, 0) rectangle (\tw, 1.62);
+
+  \node[font=\sffamily\bfseries\scriptsize, text=acadBlue, anchor=west] at (0.16, 1.36)
+    {Host Tick $t$ (50\,ms, 20\,Hz)};
+  \node[ann, anchor=east] at (\tw - 0.16, 1.36) {$\le 48$ guest instrs};
+
+  % 3 virtual 60 Hz subframes
+  \foreach \i/\x in {1/0.18, 2/3.62, 3/7.06}{
+    \node[boxTeal, minimum width=3.26cm, minimum height=0.88cm, anchor=south west, inner sep=4pt] at (\x, 0.16) {
+      {\sffamily\bfseries\scriptsize\color{acadTeal}Subframe \i\,(60\,Hz)}\\[2pt]
+      {\ttfamily\scriptsize\color{ink}DT/ST -= 1} {\scriptsize$\cdot$ $\le 16$ instrs}
+    };
+  }
+
+  % Next tick t+1
+  \fill[bgMuted, rounded corners=2.5pt] (\tw + 0.55, 0) rectangle (\tw + 2.65, 1.62);
+  \draw[ruleGray, dashed, line width=0.8pt, rounded corners=2.5pt] (\tw + 0.55, 0) rectangle (\tw + 2.65, 1.62);
+  \node[font=\sffamily\bfseries\scriptsize, text=inkMid, align=center] at (\tw + 1.60, 0.81) {
+    Tick $t + 1$\\[2pt]
+    {\scriptsize reset budget}
+  };
+
+  \draw[edge] (\tw + 0.04, 0.81) -- (\tw + 0.52, 0.81);
+
+  \drawCardBackdrop[8pt]
+\end{tikzpicture}
+\end{document}

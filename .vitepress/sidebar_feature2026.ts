@@ -523,6 +523,7 @@ export const sidebar_202611: DefaultTheme.Sidebar = [
     items: [
       { text: '目录', link: '/feature/index/202611' },
       { text: '上一刊', link: '/feature/index/202610' },
+      { text: '下一刊', link: '/feature/index/202612' },
     ]
   },
   {
@@ -556,6 +557,55 @@ export const sidebar_202611: DefaultTheme.Sidebar = [
     items: [
       { text: 'Fimel Card：把桌游聚会搬进 Minecraft', link: '/feature/archive/202611/6/content' },
       { text: 'Simple Replay：数据包玩家回放系统', link: '/feature/archive/202611/7/content' },
+    ]
+  },
+  {
+    items: [
+      { text: '《Feature》主页', link: '/feature/_index' },
+      { text: '月刊条款', link: '/feature/_条款' },
+      { text: '格式指导', link: '/feature/_格式指导' },
+      { text: '返回主站', link: '/index/绪论' }
+    ]
+  }
+];
+
+export const sidebar_202612: DefaultTheme.Sidebar = [
+  {
+    text: 'Feature 2026.12',
+    items: [
+      { text: '目录', link: '/feature/index/202612' },
+      { text: '上一刊', link: '/feature/index/202611' },
+    ]
+  },
+  {
+    text: '封二',
+    link: '/feature/archive/202612/ifc/content'
+  },
+  {
+    text: '精选 Featured',
+    items: [
+      { text: 'Minecraft 中的 CHIP-8 街机：设计与实现', link: '/feature/archive/202612/1/content' },
+    ]
+  },
+  {
+    text: '香草快讯 Mojang Spotlight',
+    items: [
+      { text: '香草快讯 - 2026年12月', link: '/feature/archive/202612/spotlight/content' },
+    ]
+  },
+  {
+    text: '洞见 Insights',
+    items: [
+      { text: '“青春猪头数据包不会梦到自己的元数据”——读取存档内数据包名称和描述的方法', link: '/feature/archive/202612/0/content' },
+      { text: '不进游戏也能算准命令有多卡？Minecraft 26.3 数据包开销建模', link: '/feature/archive/202612/2/content' },
+      { text: '光影的引入', link: '/feature/archive/202612/3/content' },
+      { text: '一些技术性总结', link: '/feature/archive/202612/4/content' },
+    ]
+  },
+  {
+    text: '巧匠 Masterpieces',
+    items: [
+      { text: 'Dialog Studio：Minecraft Java 对话框编辑器', link: '/feature/archive/202612/5/content' },
     ]
   },
   {

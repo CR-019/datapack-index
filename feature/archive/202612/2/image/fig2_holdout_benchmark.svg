@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" style="background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;font-family:'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif;">
+  <rect x="0" y="0" width="980" height="500" rx="10" fill="#ffffff"/>
+  <text x="490.0" y="30.0" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">图 2：七类独立测试集上的预测误差对比（基线神经网络 vs. 结构专家，对数坐标）</text>
+  <text x="490.0" y="50.0" font-size="11" fill="#475569" text-anchor="middle">柱体为 90 分位误差 (P90)，圆点为中位误差；1.00× 表示完全准确（虚线为 1.10× 与 1.50× 参考线）</text>
+  <rect x="230" y="62" width="14" height="10" rx="2" fill="#94a3b8"/>
+  <text x="250.0" y="71.0" font-size="11" fill="#334155" text-anchor="start">基线 Cost-DAG (P90)</text>
+  <rect x="388" y="62" width="14" height="10" rx="2" fill="#16a34a"/>
+  <text x="408.0" y="71.0" font-size="11" fill="#166534" text-anchor="start">已认证专家 [Certified]</text>
+  <rect x="562" y="62" width="14" height="10" rx="2" fill="#f59e0b"/>
+  <text x="582.0" y="71.0" font-size="11" fill="#92400e" text-anchor="start">实证诊断态 [Diagnostic]</text>
+  <text x="395.0" y="94.0" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="bold">分配字节 (Allocation Bytes) P90 &amp; 中位数</text>
+  <line x1="230.0" y1="104" x2="230.0" y2="454" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="230.0" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1×</text>
+  <line x1="240.2" y1="104" x2="240.2" y2="454" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="240.2" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.1×</text>
+  <line x1="273.3" y1="104" x2="273.3" y2="454" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="273.3" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.5×</text>
+  <line x1="304.0" y1="104" x2="304.0" y2="454" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="304.0" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2×</text>
+  <line x1="401.8" y1="104" x2="401.8" y2="454" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="401.8" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">5×</text>
+  <line x1="475.8" y1="104" x2="475.8" y2="454" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="475.8" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">10×</text>
+  <line x1="549.8" y1="104" x2="549.8" y2="454" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="549.8" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">20×</text>
+  <text x="220.0" y="130.0" font-size="11.2" fill="#1e293b" text-anchor="end" font-weight="bold">上下文状态路径 (P103/104)</text>
+  <rect x="230" y="110" width="43.9" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="238.1" cy="116.5" r="3.2" fill="#475569"/>
+  <text x="277.9" y="120.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.51×</text>
+  <rect x="230" y="127" width="3.0" height="13" rx="2" fill="#16a34a"/>
+  <circle cx="230.0" cy="133.5" r="3.2" fill="#14532d"/>
+  <text x="234.1" y="137.0" font-size="9.8" fill="#14532d" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.001× (med 1.000×)</text>
+  <text x="220.0" y="180.0" font-size="11.2" fill="#1e293b" text-anchor="end" font-weight="bold">Compute 核心算术 Float (P106/107)</text>
+  <rect x="230" y="160" width="14.6" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="238.3" cy="166.5" r="3.2" fill="#475569"/>
+  <text x="248.6" y="170.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.15×</text>
+  <rect x="230" y="177" width="3.0" height="13" rx="2" fill="#16a34a"/>
+  <circle cx="230.0" cy="183.5" r="3.2" fill="#14532d"/>
+  <text x="234.0" y="187.0" font-size="9.8" fill="#14532d" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.000× (med 1.000×)</text>
+  <text x="220.0" y="230.0" font-size="11.2" fill="#1e293b" text-anchor="end" font-weight="bold">Compute 单边界 Float (P108)</text>
+  <rect x="230" y="210" width="30.9" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="235.4" cy="216.5" r="3.2" fill="#475569"/>
+  <text x="264.9" y="220.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.34×</text>
+  <rect x="230" y="227" width="3.0" height="13" rx="2" fill="#16a34a"/>
+  <circle cx="230.0" cy="233.5" r="3.2" fill="#14532d"/>
+  <text x="234.0" y="237.0" font-size="9.8" fill="#14532d" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.000× (med 1.000×)</text>
+  <text x="220.0" y="280.0" font-size="11.2" fill="#1e293b" text-anchor="end" font-weight="bold">Compute 二元 sub/div Int (P109)</text>
+  <rect x="230" y="260" width="11.6" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="240.2" cy="266.5" r="3.2" fill="#475569"/>
+  <text x="245.6" y="270.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.11×</text>
+  <rect x="230" y="277" width="3.0" height="13" rx="2" fill="#16a34a"/>
+  <circle cx="230.0" cy="283.5" r="3.2" fill="#14532d"/>
+  <text x="234.0" y="287.0" font-size="9.8" fill="#14532d" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.000× (med 1.000×)</text>
+  <text x="220.0" y="330.0" font-size="11.2" fill="#1e293b" text-anchor="end" font-weight="bold">Macro 展开与 LRU 缓存 (P111)</text>
+  <rect x="230" y="310" width="185.0" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="299.3" cy="316.5" r="3.2" fill="#475569"/>
+  <text x="419.0" y="320.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">5.66×</text>
+  <rect x="230" y="327" width="3.1" height="13" rx="2" fill="#16a34a"/>
+  <circle cx="231.0" cy="333.5" r="3.2" fill="#14532d"/>
+  <text x="237.1" y="337.0" font-size="9.8" fill="#14532d" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.030× (med 1.010×)</text>
+  <text x="220.0" y="380.0" font-size="11.2" fill="#1e293b" text-anchor="end" font-weight="bold">Predicate 谓词求值 (P113)</text>
+  <rect x="230" y="360" width="14.1" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="236.7" cy="366.5" r="3.2" fill="#475569"/>
+  <text x="248.1" y="370.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.14×</text>
+  <rect x="230" y="377" width="3.0" height="13" rx="2" fill="#16a34a"/>
+  <circle cx="230.0" cy="383.5" r="3.2" fill="#14532d"/>
+  <text x="234.0" y="387.0" font-size="9.8" fill="#14532d" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.000× (med 1.000×)</text>
+  <text x="220.0" y="430.0" font-size="11.2" fill="#1e293b" text-anchor="end" font-weight="bold">Entity NBT 四物种/背包/树 (P115)</text>
+  <rect x="230" y="410" width="306.7" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="323.2" cy="416.5" r="3.2" fill="#475569"/>
+  <text x="540.7" y="420.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">17.69×</text>
+  <rect x="230" y="427" width="3.2" height="13" rx="2" fill="#f59e0b"/>
+  <circle cx="230.5" cy="433.5" r="3.2" fill="#78350f"/>
+  <text x="237.2" y="437.0" font-size="9.8" fill="#78350f" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.030× (med 1.005×)</text>
+  <text x="787.5" y="94.0" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="bold">CPU 周期 (Cycles) P90 &amp; 中位数</text>
+  <line x1="625.0" y1="104" x2="625.0" y2="454" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="625.0" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1×</text>
+  <line x1="637.5" y1="104" x2="637.5" y2="454" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="637.5" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.1×</text>
+  <line x1="678.0" y1="104" x2="678.0" y2="454" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="678.0" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.5×</text>
+  <line x1="715.7" y1="104" x2="715.7" y2="454" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="715.7" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2×</text>
+  <line x1="835.5" y1="104" x2="835.5" y2="454" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="835.5" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">5×</text>
+  <line x1="926.2" y1="104" x2="926.2" y2="454" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="926.2" y="470.0" font-size="10" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">10×</text>
+  <rect x="625" y="110" width="82.1" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="678.6" cy="116.5" r="3.2" fill="#475569"/>
+  <text x="711.1" y="120.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.87×</text>
+  <rect x="625" y="127" width="7.5" height="13" rx="2" fill="#16a34a"/>
+  <circle cx="627.5" cy="133.5" r="3.2" fill="#14532d"/>
+  <text x="636.5" y="137.0" font-size="9.8" fill="#14532d" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.059× (med 1.020×)</text>
+  <rect x="625" y="160" width="195.7" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="770.0" cy="166.5" r="3.2" fill="#475569"/>
+  <text x="824.7" y="170.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">4.47×</text>
+  <rect x="625" y="177" width="6.3" height="13" rx="2" fill="#16a34a"/>
+  <circle cx="627.6" cy="183.5" r="3.2" fill="#14532d"/>
+  <text x="635.3" y="187.0" font-size="9.8" fill="#14532d" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.050× (med 1.020×)</text>
+  <rect x="625" y="210" width="139.4" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="732.3" cy="216.5" r="3.2" fill="#475569"/>
+  <text x="768.4" y="220.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2.90×</text>
+  <rect x="625" y="227" width="7.9" height="13" rx="2" fill="#16a34a"/>
+  <circle cx="628.6" cy="233.5" r="3.2" fill="#14532d"/>
+  <text x="636.9" y="237.0" font-size="9.8" fill="#14532d" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.062× (med 1.028×)</text>
+  <rect x="625" y="260" width="104.4" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="688.9" cy="266.5" r="3.2" fill="#475569"/>
+  <text x="733.4" y="270.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2.22×</text>
+  <rect x="625" y="277" width="11.5" height="13" rx="2" fill="#f59e0b"/>
+  <circle cx="633.1" cy="283.5" r="3.2" fill="#78350f"/>
+  <text x="640.5" y="287.0" font-size="9.8" fill="#78350f" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.092× (med 1.064×)</text>
+  <rect x="625" y="310" width="141.3" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="698.3" cy="316.5" r="3.2" fill="#475569"/>
+  <text x="770.3" y="320.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2.95×</text>
+  <rect x="625" y="327" width="20.1" height="13" rx="2" fill="#f59e0b"/>
+  <circle cx="630.8" cy="333.5" r="3.2" fill="#78350f"/>
+  <text x="649.1" y="337.0" font-size="9.8" fill="#78350f" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.166× (med 1.045×)</text>
+  <rect x="625" y="360" width="103.6" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="693.1" cy="366.5" r="3.2" fill="#475569"/>
+  <text x="732.6" y="370.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2.21×</text>
+  <rect x="625" y="377" width="37.9" height="13" rx="2" fill="#f59e0b"/>
+  <circle cx="636.6" cy="383.5" r="3.2" fill="#78350f"/>
+  <text x="666.9" y="387.0" font-size="9.8" fill="#78350f" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.336× (med 1.093×)</text>
+  <rect x="625" y="410" width="287.3" height="13" rx="2" fill="#cbd5e1"/>
+  <circle cx="707.5" cy="416.5" r="3.2" fill="#475569"/>
+  <text x="916.3" y="420.0" font-size="9.8" fill="#64748b" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">8.99×</text>
+  <rect x="625" y="427" width="14.3" height="13" rx="2" fill="#f59e0b"/>
+  <circle cx="631.4" cy="433.5" r="3.2" fill="#78350f"/>
+  <text x="643.3" y="437.0" font-size="9.8" fill="#78350f" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.116× (med 1.050×)</text>
+  <text x="24.0" y="486.0" font-size="10" fill="#64748b" text-anchor="start">注：数据全部取自封存的前瞻性 Holdout 评估 JSON；Entity NBT 基线最大分配误差达 85.61×（P90=17.69×），专家压至 P90=1.030× / Max=1.037×。</text>
+</svg>

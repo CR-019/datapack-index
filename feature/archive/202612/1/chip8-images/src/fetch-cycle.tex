@@ -1,0 +1,31 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\input{chip8style}
+
+\begin{document}
+\begin{tikzpicture}
+
+  \node[boxBlue, minimum width=2.05cm, minimum height=0.88cm] (f) at (0, 0) {
+    \textbf{Fetch}\\
+    {\scriptsize\color{acadBlue}\texttt{ram[pc..pc+1]}}
+  };
+  \node[boxSoft, minimum width=2.05cm, minimum height=0.88cm] (d) at (2.65, 0) {
+    \textbf{Decode}\\
+    {\scriptsize\color{inkMid}\texttt{kind, x, y, n}}
+  };
+  \node[boxTeal, minimum width=2.05cm, minimum height=0.88cm] (e) at (5.30, 0) {
+    \textbf{Execute}\\
+    {\scriptsize\color{acadTeal}ALU / RAM / Draw}
+  };
+  \node[boxAmber, minimum width=2.05cm, minimum height=0.88cm] (u) at (7.95, 0) {
+    \textbf{Update}\\
+    {\scriptsize\color{acadAmber}\texttt{PC} advance}
+  };
+
+  \draw[edge] (f) -- (d);
+  \draw[edge] (d) -- (e);
+  \draw[edge] (e) -- (u);
+  \draw[edge] (u.south) -- ++(0, -0.42) -| node[pos=0.25, below=2pt, ann] {\texttt{PC += 2} \,/\, skip \texttt{+4} \,/\, jump} (f.south);
+
+  \drawCardBackdrop[8pt]
+\end{tikzpicture}
+\end{document}

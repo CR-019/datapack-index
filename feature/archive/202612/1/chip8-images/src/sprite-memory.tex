@@ -1,0 +1,49 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\input{chip8style}
+
+\newcommand{\drawSpriteRow}[5]{%
+  \pgfmathsetmacro{\ry}{\gy - #1*\cs - 0.5*\cs}%
+  \node[code, anchor=west] at (0.05, \ry) {#2};%
+  \node[code, text=acadBlue, anchor=west] at (1.55, \ry) {#3};%
+  \node[code, text=inkMid, anchor=west] at (2.95, \ry) {#4};%
+  \draw[edgeDashed, line width=0.6pt] (4.95, \ry) -- (\gx - 0.14, \ry);%
+  \foreach \b [count=\c from 0] in {#5} {%
+    \pgfmathsetmacro{\px}{\gx + \c*\cs}%
+    \pgfmathsetmacro{\py}{\gy - (#1+1)*\cs}%
+    \ifnum\b=1
+      \fill[pixOn] (\px, \py) rectangle (\px+\cs, \py+\cs);%
+    \else
+      \fill[pixOff] (\px, \py) rectangle (\px+\cs, \py+\cs);%
+    \fi
+    \draw[pixGrid, line width=0.45pt] (\px, \py) rectangle (\px+\cs, \py+\cs);%
+  }%
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+  \def\cs{0.38}
+  \def\gx{5.85}
+  \def\gy{1.90}
+
+  % Column headers
+  \node[ann, anchor=west] at (0.05, 2.22) {\textbf{Address}};
+  \node[ann, anchor=west] at (1.55, 2.22) {\textbf{Byte}};
+  \node[ann, anchor=west] at (2.95, 2.22) {\textbf{Bits (MSB $\to$ LSB)}};
+  \node[ann, anchor=west] at (\gx, 2.22) {\textbf{8$\times$5 Sprite Bitmap}};
+
+  % Thin rule under header
+  \draw[ruleGray, line width=0.55pt] (0.0, 2.04) -- (\gx + 8*\cs, 2.04);
+
+  \drawSpriteRow{0}{I + 0}{0xF0}{1111 0000}{1,1,1,1,0,0,0,0}
+  \drawSpriteRow{1}{I + 1}{0x90}{1001 0000}{1,0,0,1,0,0,0,0}
+  \drawSpriteRow{2}{I + 2}{0x90}{1001 0000}{1,0,0,1,0,0,0,0}
+  \drawSpriteRow{3}{I + 3}{0x90}{1001 0000}{1,0,0,1,0,0,0,0}
+  \drawSpriteRow{4}{I + 4}{0xF0}{1111 0000}{1,1,1,1,0,0,0,0}
+
+  % Outer frame around bitmap
+  \draw[ink!80, line width=0.7pt] (\gx, \gy - 5*\cs) rectangle (\gx + 8*\cs, \gy);
+
+  \drawCardBackdrop[8pt]
+\end{tikzpicture}
+\end{document}

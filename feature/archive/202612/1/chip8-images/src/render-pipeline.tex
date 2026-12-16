@@ -1,0 +1,66 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\input{chip8style}
+
+\begin{document}
+\begin{tikzpicture}
+
+  % Top row: two-stage filter -> assemble -> display
+  \node[boxAmber, minimum width=2.45cm, minimum height=0.92cm] (g1) at (1.30, 1.35) {
+    \textbf{\texttt{dirtyCount > 0}?}\\
+    {\scriptsize\color{acadAmber}frame dirty gate}
+  };
+
+  \node[boxAmber, minimum width=2.55cm, minimum height=0.92cm] (g2) at (4.95, 1.35) {
+    \textbf{\texttt{frame $\neq$ shown}?}\\
+    {\scriptsize\color{acadAmber}row diff gate}
+  };
+
+  \node[boxBlue, minimum width=2.50cm, minimum height=0.92cm] (asm) at (8.70, 1.35) {
+    \textbf{\texttt{assemble}}\\
+    {\scriptsize\color{acadBlue}copy 8 spans}
+  };
+
+  % Bottom-left: palette invalidation
+  \node[boxTeal, minimum width=3.55cm, minimum height=0.92cm] (inv) at (2.05, -0.78) {
+    \textbf{\texttt{updatePalette}}\\
+    {\scriptsize\color{acadTeal}\texttt{.isSuccess} $\Rightarrow$ \texttt{shown := -1}}
+  };
+
+  % Bottom-middle: compile-time 256-entry palette
+  \node[boxSoft, minimum width=4.10cm, minimum height=0.98cm] (pal) at (7.85, -0.78) {
+    \textbf{\texttt{palette[256]}} {\scriptsize\color{inkMid}(compile time)}\\[3pt]
+    {\ttfamily\scriptsize\color{ink}0xA5 $\mapsto$ }%
+    {\color{pixOn}\rule{4.0pt}{5.8pt}}{\color{ruleGray}\rule{4.0pt}{5.8pt}}%
+    {\color{pixOn}\rule{4.0pt}{5.8pt}}{\color{ruleGray}\rule{4.0pt}{5.8pt}}%
+    {\color{ruleGray}\rule{4.0pt}{5.8pt}}{\color{pixOn}\rule{4.0pt}{5.8pt}}%
+    {\color{ruleGray}\rule{4.0pt}{5.8pt}}{\color{pixOn}\rule{4.0pt}{5.8pt}}
+  };
+
+  % Right: 32 stacked text_display rows
+  \node[box, fill=pixOn, draw=pixOn, minimum width=2.85cm, minimum height=3.20cm] (scr) at (12.65, 0.28) {};
+  \node[font=\sffamily\bfseries\scriptsize, text=white] at (12.65, 1.56) {32 $\times$ \texttt{text\_display}};
+
+  \foreach \r in {0,...,6} {
+    \pgfmathsetmacro{\ry}{1.12 - \r*0.26}
+    \ifnum\r=2
+      \fill[acadTeal!35!pixOn] (11.45, \ry-0.09) rectangle (13.85, \ry+0.09);
+      \draw[white, line width=0.55pt] (11.45, \ry-0.09) rectangle (13.85, \ry+0.09);
+      \node[font=\ttfamily\tiny, text=white] at (12.65, \ry) {row 2 (Nbt.store)};
+    \else
+      \fill[white!10!pixOn] (11.45, \ry-0.09) rectangle (13.85, \ry+0.09);
+      \node[font=\ttfamily\tiny, text=white!60!pixOn] at (12.65, \ry) {row \r};
+    \fi
+  }
+  \node[font=\sffamily\scriptsize, text=white!75!pixOn] at (12.65, -0.98) {$\vdots$ \,(64$\times$32)};
+
+  % Edges
+  \draw[edge] (g1.east) -- node[above=2pt, ann] {yes} (g2.west);
+  \draw[edge] (g2.east) -- node[above=2pt, ann] {changed} (asm.west);
+  \draw[edge] (asm.east) -- node[above=2pt, ann] {store} (scr.west |- asm.east);
+  \draw[edgeMuted] ([xshift=0.85cm]pal.north) -- node[right=2.5pt, ann] {lookup} (asm.south);
+  \draw[edge] (inv.north -| g1.south) -- node[left=2.5pt, ann] {mark all} (g1.south);
+  \draw[edgeDashed] (inv.east) -- node[above=2pt, ann] {set} (pal.west);
+
+  \drawCardBackdrop[8pt]
+\end{tikzpicture}
+\end{document}

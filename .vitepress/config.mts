@@ -45,6 +45,7 @@ import{
     sidebar_202609,
     sidebar_202610,
     sidebar_202611,
+    sidebar_202612,
 }from "./sidebar_feature2026"
 import { sidebar_en } from "./sidebar_en"
 
@@ -301,6 +302,7 @@ export default defineConfig({
             "/feature/archive/202609": sidebar_202609,
             "/feature/archive/202610": sidebar_202610,
             "/feature/archive/202611": sidebar_202611,
+            "/feature/archive/202612": sidebar_202612,
             "/feature/": sidebar_feature,
         },
 

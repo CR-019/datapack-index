@@ -1,0 +1,48 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\input{chip8style}
+
+\begin{document}
+\begin{tikzpicture}
+
+  \def\bw{2.10}
+  \def\bh{0.82}
+
+  % 4 nibble cells (16-bit big-endian instruction)
+  \node[draw=acadBlue, fill=acadBlueFill, line width=0.75pt,
+        minimum width=\bw cm, minimum height=\bh cm, align=center] (n1) at (1.05, 0) {
+    {\ttfamily\bfseries\normalsize\color{acadBlue} D}\\[-1pt]
+    {\scriptsize\sffamily\color{acadBlue}\texttt{kind} (15..12)}
+  };
+  \node[draw=acadTeal, fill=acadTealFill, line width=0.75pt,
+        minimum width=\bw cm, minimum height=\bh cm, align=center] (n2) at (3.20, 0) {
+    {\ttfamily\bfseries\normalsize\color{acadTeal} 0}\\[-1pt]
+    {\scriptsize\sffamily\color{acadTeal}\texttt{x} (11..8)}
+  };
+  \node[draw=inkMid, fill=bgSoft, line width=0.75pt,
+        minimum width=\bw cm, minimum height=\bh cm, align=center] (n3) at (5.35, 0) {
+    {\ttfamily\bfseries\normalsize\color{ink} 1}\\[-1pt]
+    {\scriptsize\sffamily\color{inkMid}\texttt{y} (7..4)}
+  };
+  \node[draw=acadAmber, fill=acadAmberFill, line width=0.75pt,
+        minimum width=\bw cm, minimum height=\bh cm, align=center] (n4) at (7.50, 0) {
+    {\ttfamily\bfseries\normalsize\color{acadAmber} 8}\\[-1pt]
+    {\scriptsize\sffamily\color{acadAmber}\texttt{n} (3..0)}
+  };
+
+  % High / low byte brackets above
+  \draw[inkMid, line width=0.65pt] (0.02, 0.54) -- (0.02, 0.66) -- (4.23, 0.66) -- (4.23, 0.54);
+  \node[codeSm, anchor=south] at (2.125, 0.68) {hi = ram[pc]};
+
+  \draw[inkMid, line width=0.65pt] (4.32, 0.54) -- (4.32, 0.66) -- (8.53, 0.66) -- (8.53, 0.54);
+  \node[codeSm, anchor=south] at (6.425, 0.68) {lo = ram[pc + 1]};
+
+  % kk and nnn brackets below
+  \draw[inkMid, line width=0.65pt] (4.32, -0.54) -- (4.32, -0.66) -- (8.53, -0.66) -- (8.53, -0.54);
+  \node[ann, anchor=north] at (6.425, -0.68) {\texttt{kk} (8-bit immediate)};
+
+  \draw[acadBlue, line width=0.65pt] (2.17, -1.08) -- (2.17, -1.20) -- (8.53, -1.20) -- (8.53, -1.08);
+  \node[ann, text=acadBlue, anchor=north] at (5.35, -1.22) {\texttt{nnn} (12-bit address)};
+
+  \drawCardBackdrop[8pt]
+\end{tikzpicture}
+\end{document}

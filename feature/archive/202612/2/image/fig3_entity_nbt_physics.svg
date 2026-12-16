@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" style="background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;font-family:'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif;">
+  <rect x="0" y="0" width="980" height="470" rx="10" fill="#ffffff"/>
+  <text x="490.0" y="30.0" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">图 3：Minecraft 26.3 实体 NBT 序列化物理定律（四物种/玩家背包斜率 &amp; 递归乘客树叠加外推）</text>
+  <text x="276.5" y="62.0" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="bold">A. 四物种与玩家背包 0/12/36 格单次开销 (实测值)</text>
+  <line x1="98.0" y1="76" x2="98.0" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="98.0" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">0</text>
+  <line x1="147.6" y1="76" x2="147.6" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="147.6" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">50</text>
+  <line x1="197.2" y1="76" x2="197.2" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="197.2" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">100</text>
+  <line x1="246.8" y1="76" x2="246.8" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="246.8" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">150</text>
+  <line x1="296.3" y1="76" x2="296.3" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="296.3" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">200</text>
+  <line x1="345.9" y1="76" x2="345.9" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="345.9" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">250</text>
+  <line x1="395.5" y1="76" x2="395.5" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="395.5" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">300</text>
+  <line x1="445.1" y1="76" x2="445.1" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="445.1" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">350</text>
+  <text x="276.5" y="428.0" font-size="10.5" fill="#475569" text-anchor="middle">数值（分配 KB / CPU 千周期 k-cyc）</text>
+  <text x="90.0" y="104.8" font-size="10.8" fill="#1e293b" text-anchor="end" font-weight="bold">Marker</text>
+  <rect x="98" y="84.0" width="6.6" height="13" rx="2" fill="#2563eb"/>
+  <text x="108.6" y="94.0" font-size="9.5" fill="#1d4ed8" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">6.6 KB</text>
+  <rect x="98" y="100.0" width="15.8" height="13" rx="2" fill="#ea580c"/>
+  <text x="117.8" y="110.0" font-size="9.5" fill="#c2410c" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">16.0k cyc</text>
+  <text x="90.0" y="158.1" font-size="10.8" fill="#1e293b" text-anchor="end" font-weight="bold">ArmorStand</text>
+  <rect x="98" y="137.33333333333334" width="9.8" height="13" rx="2" fill="#2563eb"/>
+  <text x="111.8" y="147.3" font-size="9.5" fill="#1d4ed8" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">9.9 KB</text>
+  <rect x="98" y="153.33333333333334" width="19.2" height="13" rx="2" fill="#ea580c"/>
+  <text x="121.2" y="163.3" font-size="9.5" fill="#c2410c" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">19.4k cyc</text>
+  <text x="90.0" y="211.5" font-size="10.8" fill="#1e293b" text-anchor="end" font-weight="bold">Player (0格)</text>
+  <rect x="98" y="190.66666666666669" width="16.7" height="13" rx="2" fill="#2563eb"/>
+  <text x="118.7" y="200.7" font-size="9.5" fill="#1d4ed8" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">16.9 KB</text>
+  <rect x="98" y="206.66666666666669" width="26.4" height="13" rx="2" fill="#ea580c"/>
+  <text x="128.4" y="216.7" font-size="9.5" fill="#c2410c" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">26.6k cyc</text>
+  <text x="90.0" y="264.8" font-size="10.8" fill="#1e293b" text-anchor="end" font-weight="bold">Zombie</text>
+  <rect x="98" y="244.0" width="38.2" height="13" rx="2" fill="#2563eb"/>
+  <text x="140.2" y="254.0" font-size="9.5" fill="#1d4ed8" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">38.5 KB</text>
+  <rect x="98" y="260.0" width="59.3" height="13" rx="2" fill="#ea580c"/>
+  <text x="161.3" y="270.0" font-size="9.5" fill="#c2410c" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">59.8k cyc</text>
+  <text x="90.0" y="318.1" font-size="10.8" fill="#1e293b" text-anchor="end" font-weight="bold">Player (12格)</text>
+  <rect x="98" y="297.33333333333337" width="90.0" height="13" rx="2" fill="#2563eb"/>
+  <text x="192.0" y="307.3" font-size="9.5" fill="#1d4ed8" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">90.8 KB</text>
+  <rect x="98" y="313.33333333333337" width="117.8" height="13" rx="2" fill="#ea580c"/>
+  <text x="219.8" y="323.3" font-size="9.5" fill="#c2410c" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">118.8k cyc</text>
+  <text x="90.0" y="371.5" font-size="10.8" fill="#1e293b" text-anchor="end" font-weight="bold">Player (36格)</text>
+  <rect x="98" y="350.6666666666667" width="249.8" height="13" rx="2" fill="#2563eb"/>
+  <text x="351.8" y="360.7" font-size="9.5" fill="#1d4ed8" text-anchor="start" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">251.9 KB</text>
+  <rect x="98" y="366.6666666666667" width="328.6" height="13" rx="2" fill="#ea580c"/>
+  <text x="430.6" y="376.7" font-size="9.5" fill="#c2410c" text-anchor="start" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">331.3k cyc</text>
+  <rect x="250" y="84" width="12" height="9" rx="2" fill="#2563eb"/>
+  <text x="266.0" y="92.0" font-size="10" fill="#1d4ed8" text-anchor="start">分配 (KB)</text>
+  <rect x="338" y="84" width="12" height="9" rx="2" fill="#ea580c"/>
+  <text x="354.0" y="92.0" font-size="10" fill="#c2410c" text-anchor="start">CPU (k-cyc)</text>
+  <text x="750.0" y="62.0" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="bold">B. 递归乘客树线性叠加检验（含未见深度 3 四实体外推）</text>
+  <line x1="555.0" y1="76" x2="555.0" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="555" y1="396.0" x2="945" y2="396.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="555.0" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">0 KB</text>
+  <text x="549.0" y="399.0" font-size="9.5" fill="#64748b" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">0</text>
+  <line x1="637.1" y1="76" x2="637.1" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="555" y1="328.6" x2="945" y2="328.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="637.1" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">20 KB</text>
+  <text x="549.0" y="331.6" font-size="9.5" fill="#64748b" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">20</text>
+  <line x1="719.2" y1="76" x2="719.2" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="555" y1="261.3" x2="945" y2="261.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="719.2" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">40 KB</text>
+  <text x="549.0" y="264.3" font-size="9.5" fill="#64748b" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">40</text>
+  <line x1="801.3" y1="76" x2="801.3" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="555" y1="193.9" x2="945" y2="193.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="801.3" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">60 KB</text>
+  <text x="549.0" y="196.9" font-size="9.5" fill="#64748b" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">60</text>
+  <line x1="883.4" y1="76" x2="883.4" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="555" y1="126.5" x2="945" y2="126.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="883.4" y="411.0" font-size="9.5" fill="#64748b" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">80 KB</text>
+  <text x="549.0" y="129.5" font-size="9.5" fill="#64748b" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">80</text>
+  <line x1="555" y1="396" x2="945" y2="76" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="750.0" y="428.0" font-size="10.5" fill="#475569" text-anchor="middle">线性叠加模型预测分配 (KB)</text>
+  <text x="517" y="236.0" font-size="10.5" fill="#475569" text-anchor="middle" transform="rotate(-90 517 236.0)">真机实测分配 (KB)</text>
+  <circle cx="582.2" cy="373.7" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="595.3" cy="362.7" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="618.2" cy="344.2" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <text x="626.2" y="348.2" font-size="9.5" fill="#334155" text-anchor="start">am (P114)</text>
+  <circle cx="631.3" cy="333.2" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="654.2" cy="314.7" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="667.3" cy="303.7" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="690.2,279.2 696.2,285.2 690.2,291.2 684.2,285.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="698.2" y="279.2" font-size="9.5" fill="#b91c1c" text-anchor="start" font-weight="bold">aaam (深度3★)</text>
+  <circle cx="735.9" cy="247.8" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="749.1" cy="236.7" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="771.9" cy="218.3" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="785.1,201.2 791.1,207.2 785.1,213.2 779.1,207.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="721.1" y="199.2" font-size="9.5" fill="#b91c1c" text-anchor="start" font-weight="bold">aaz (P115★)</text>
+  <polygon points="807.9,182.7 813.9,188.7 807.9,194.7 801.9,188.7" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="815.9" y="200.7" font-size="9.5" fill="#b91c1c" text-anchor="start" font-weight="bold">aazm (深度3★)</text>
+  <circle cx="866.9" cy="138.7" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <text x="874.9" y="144.7" font-size="9.5" fill="#334155" text-anchor="start">z2 (P114)</text>
+  <polygon points="889.7,114.2 895.7,120.2 889.7,126.2 883.7,120.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="817.7" y="130.2" font-size="9.5" fill="#b91c1c" text-anchor="start" font-weight="bold">zzm (P115★)</text>
+  <polygon points="902.8,103.2 908.8,109.2 902.8,115.2 896.8,109.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="826.8" y="101.2" font-size="9.5" fill="#b91c1c" text-anchor="start" font-weight="bold">azz (P115★)</text>
+  <circle cx="575" cy="96" r="4.2" fill="#2563eb"/>
+  <text x="585.0" y="100.0" font-size="10" fill="#1e3a8a" text-anchor="start">Phase 114 开发集 (深度 0–2)</text>
+  <polygon points="575,110 581,116 575,122 569,116" fill="#dc2626"/>
+  <text x="585.0" y="120.0" font-size="10" fill="#b91c1c" text-anchor="start" font-weight="bold">Phase 115 未见 Holdout (含深度 3 四实体，误差 ≤ 0.49%)</text>
+  <text x="24.0" y="456.0" font-size="10" fill="#64748b" text-anchor="start">注：每增加 1 个 marker 乘客精确 +5,480 B，每增加 1 个 armor_stand 乘客精确 +8,764 B；玩家背包斜率约 +6,281 B/格、+8,303 cyc/格。</text>
+</svg>

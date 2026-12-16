@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 450" width="980" height="450" style="background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;font-family:'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif;">
+  <rect x="0" y="0" width="980" height="450" rx="10" fill="#ffffff"/>
+  <text x="490.0" y="30.0" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">图 5：运行期诊断与现状核查——HotSpot 分层编译跳变与七领域验收矩阵</text>
+  <text x="265.5" y="62.0" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">A. HotSpot Tier-3 → Tier-4 编译悬崖（同用例跨阶段复测）</text>
+  <line x1="76" y1="366.0" x2="455" y2="366.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70.0" y="369.0" font-size="9.5" fill="#64748b" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">0</text>
+  <line x1="76" y1="292.3" x2="455" y2="292.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70.0" y="295.3" font-size="9.5" fill="#64748b" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1000</text>
+  <line x1="76" y1="218.6" x2="455" y2="218.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70.0" y="221.6" font-size="9.5" fill="#64748b" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2000</text>
+  <line x1="76" y1="144.9" x2="455" y2="144.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70.0" y="147.9" font-size="9.5" fill="#64748b" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">3000</text>
+  <text x="24" y="226.0" font-size="10.5" fill="#475569" text-anchor="middle" transform="rotate(-90 24 226.0)">单次执行 CPU 周期 (cycles)</text>
+  <rect x="94.0" y="147.8" width="34" height="218.2" rx="3" fill="#ef4444"/>
+  <text x="111.0" y="142.8" font-size="9.5" fill="#b91c1c" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2961</text>
+  <rect x="134.0" y="234.0" width="34" height="132.0" rx="3" fill="#16a34a"/>
+  <text x="151.0" y="229.0" font-size="9.5" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1792</text>
+  <text x="131.0" y="256.0" font-size="9.2" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">-1169</text>
+  <text x="131.0" y="382.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">c_79c891c2</text>
+  <text x="131.0" y="396.0" font-size="9.5" fill="#64748b" text-anchor="middle">(int_div)</text>
+  <rect x="220.3" y="132.8" width="34" height="233.2" rx="3" fill="#ef4444"/>
+  <text x="237.3" y="127.8" font-size="9.5" fill="#b91c1c" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">3166</text>
+  <rect x="260.3" y="214.7" width="34" height="151.3" rx="3" fill="#16a34a"/>
+  <text x="277.3" y="209.7" font-size="9.5" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2054</text>
+  <text x="257.3" y="236.7" font-size="9.2" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">-1112</text>
+  <text x="257.3" y="382.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">c_8bec251d</text>
+  <text x="257.3" y="396.0" font-size="9.5" fill="#64748b" text-anchor="middle">(int_div)</text>
+  <rect x="346.7" y="115.5" width="34" height="250.5" rx="3" fill="#ef4444"/>
+  <text x="363.7" y="110.5" font-size="9.5" fill="#b91c1c" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">3400</text>
+  <rect x="386.7" y="197.2" width="34" height="168.8" rx="3" fill="#16a34a"/>
+  <text x="403.7" y="192.2" font-size="9.5" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">2290</text>
+  <text x="383.7" y="219.2" font-size="9.2" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">-1110</text>
+  <text x="383.7" y="382.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">c_bb08c9c3</text>
+  <text x="383.7" y="396.0" font-size="9.5" fill="#64748b" text-anchor="middle">(float_sub)</text>
+  <rect x="92" y="88" width="12" height="9" rx="2" fill="#ef4444"/>
+  <text x="108.0" y="96.0" font-size="9.8" fill="#b91c1c" text-anchor="start">P108 (3,072 次预热, Tier-3 C1)</text>
+  <rect x="275" y="88" width="12" height="9" rx="2" fill="#16a34a"/>
+  <text x="291.0" y="96.0" font-size="9.8" fill="#15803d" text-anchor="start">P109 (8,192+ 预热, Tier-4 C2)</text>
+  <text x="735.0" y="62.0" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">B. 全领域前瞻性认证门禁真实通过矩阵（绝不掩盖未过项）</text>
+  <text x="648.0" y="88.0" font-size="9.8" fill="#334155" text-anchor="middle" font-weight="bold">分配精度</text>
+  <text x="704.0" y="88.0" font-size="9.8" fill="#334155" text-anchor="middle" font-weight="bold">分配对照</text>
+  <text x="760.0" y="88.0" font-size="9.8" fill="#334155" text-anchor="middle" font-weight="bold">CPU精度</text>
+  <text x="816.0" y="88.0" font-size="9.8" fill="#334155" text-anchor="middle" font-weight="bold">CPU覆盖</text>
+  <text x="872.0" y="88.0" font-size="9.8" fill="#334155" text-anchor="middle" font-weight="bold">CPU尺度</text>
+  <text x="928.0" y="88.0" font-size="9.8" fill="#334155" text-anchor="middle" font-weight="bold">最终结论</text>
+  <text x="510.0" y="117.0" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="bold">P103/104 状态路径</text>
+  <rect x="623" y="101" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="648.0" y="116.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="679" y="101" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="704.0" y="116.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="735" y="101" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="760.0" y="116.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="791" y="101" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="816.0" y="116.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="847" y="101" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="872.0" y="116.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="903" y="101" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="928.0" y="116.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold">双认证</text>
+  <text x="510.0" y="151.0" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="bold">P106/107 Compute核心</text>
+  <rect x="623" y="135" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="648.0" y="150.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="679" y="135" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="704.0" y="150.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="735" y="135" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="760.0" y="150.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="791" y="135" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="816.0" y="150.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="847" y="135" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="872.0" y="150.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="903" y="135" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="928.0" y="150.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold">双认证</text>
+  <text x="510.0" y="185.0" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="bold">P108 边界 Float</text>
+  <rect x="623" y="169" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="648.0" y="184.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="679" y="169" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="704.0" y="184.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="735" y="169" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="760.0" y="184.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="791" y="169" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="816.0" y="184.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="847" y="169" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="872.0" y="184.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="903" y="169" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="928.0" y="184.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold">双认证</text>
+  <text x="510.0" y="219.0" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="bold">P108 边界 Int</text>
+  <rect x="623" y="203" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="648.0" y="218.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="679" y="203" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="704.0" y="218.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="735" y="203" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="760.0" y="218.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="791" y="203" width="50" height="22" rx="4" fill="#fee2e2"/>
+  <text x="816.0" y="218.0" font-size="9.2" fill="#991b1b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">87.5%</text>
+  <rect x="847" y="203" width="50" height="22" rx="4" fill="#fee2e2"/>
+  <text x="872.0" y="218.0" font-size="9.2" fill="#991b1b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">FAIL</text>
+  <rect x="903" y="203" width="50" height="22" rx="4" fill="#dbeafe"/>
+  <text x="928.0" y="218.0" font-size="9.2" fill="#1e40af" text-anchor="middle" font-weight="bold">仅分配</text>
+  <text x="510.0" y="253.0" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="bold">P109 二元 sub/div</text>
+  <rect x="623" y="237" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="648.0" y="252.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="679" y="237" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="704.0" y="252.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="735" y="237" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="760.0" y="252.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="791" y="237" width="50" height="22" rx="4" fill="#fee2e2"/>
+  <text x="816.0" y="252.0" font-size="9.2" fill="#991b1b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">81%*F</text>
+  <rect x="847" y="237" width="50" height="22" rx="4" fill="#fee2e2"/>
+  <text x="872.0" y="252.0" font-size="9.2" fill="#991b1b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.052*I</text>
+  <rect x="903" y="237" width="50" height="22" rx="4" fill="#dbeafe"/>
+  <text x="928.0" y="252.0" font-size="9.2" fill="#1e40af" text-anchor="middle" font-weight="bold">仅分配</text>
+  <text x="510.0" y="287.0" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="bold">P111 Macro &amp; LRU</text>
+  <rect x="623" y="271" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="648.0" y="286.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="679" y="271" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="704.0" y="286.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="735" y="271" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="760.0" y="286.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="791" y="271" width="50" height="22" rx="4" fill="#fee2e2"/>
+  <text x="816.0" y="286.0" font-size="9.2" fill="#991b1b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">78.1%</text>
+  <rect x="847" y="271" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="872.0" y="286.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="903" y="271" width="50" height="22" rx="4" fill="#dbeafe"/>
+  <text x="928.0" y="286.0" font-size="9.2" fill="#1e40af" text-anchor="middle" font-weight="bold">仅分配</text>
+  <text x="510.0" y="321.0" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="bold">P113 Predicate</text>
+  <rect x="623" y="305" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="648.0" y="320.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="679" y="305" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="704.0" y="320.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="735" y="305" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="760.0" y="320.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="791" y="305" width="50" height="22" rx="4" fill="#fee2e2"/>
+  <text x="816.0" y="320.0" font-size="9.2" fill="#991b1b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">65.6%</text>
+  <rect x="847" y="305" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="872.0" y="320.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="903" y="305" width="50" height="22" rx="4" fill="#dbeafe"/>
+  <text x="928.0" y="320.0" font-size="9.2" fill="#1e40af" text-anchor="middle" font-weight="bold">仅分配</text>
+  <text x="510.0" y="355.0" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="bold">P115 Entity NBT</text>
+  <rect x="623" y="339" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="648.0" y="354.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="679" y="339" width="50" height="22" rx="4" fill="#fee2e2"/>
+  <text x="704.0" y="354.0" font-size="9.2" fill="#991b1b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">0.03%</text>
+  <rect x="735" y="339" width="50" height="22" rx="4" fill="#dcfce7"/>
+  <text x="760.0" y="354.0" font-size="9.2" fill="#166534" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">PASS</text>
+  <rect x="791" y="339" width="50" height="22" rx="4" fill="#fee2e2"/>
+  <text x="816.0" y="354.0" font-size="9.2" fill="#991b1b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">78.1%</text>
+  <rect x="847" y="339" width="50" height="22" rx="4" fill="#fee2e2"/>
+  <text x="872.0" y="354.0" font-size="9.2" fill="#991b1b" text-anchor="middle" font-weight="bold" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace">1.058</text>
+  <rect x="903" y="339" width="50" height="22" rx="4" fill="#fef3c7"/>
+  <text x="928.0" y="354.0" font-size="9.2" fill="#92400e" text-anchor="middle" font-weight="bold">诊断态</text>
+  <text x="24.0" y="436.0" font-size="10" fill="#64748b" text-anchor="start">注：矩阵中红色格均为严格预注册门禁下的真实未过项（如短窗口覆盖率 &lt;90%、跨进程尺度 1.052/1.058 &gt;1.050、超大 NBT 对照 0.03% 抖动）。</text>
+</svg>

@@ -1,0 +1,65 @@
+% Academic publication style for CHIP-8 TikZ figures (English, Latin Modern)
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds}
+
+% Classic TeX academic fonts (default Latin Modern Roman / Sans / Mono via fontspec)
+\usepackage{lmodern}
+
+% Restrained, print-friendly academic palette
+\definecolor{ink}{HTML}{1A202C}
+\definecolor{inkMid}{HTML}{4A5568}
+\definecolor{inkLight}{HTML}{718096}
+\definecolor{ruleGray}{HTML}{CBD5E1}
+\definecolor{bgSoft}{HTML}{F8FAFC}
+\definecolor{bgMuted}{HTML}{F1F5F9}
+
+\definecolor{acadBlueFill}{HTML}{F0F5FA}
+\definecolor{acadBlue}{HTML}{2B547E}
+
+\definecolor{acadTealFill}{HTML}{EEF7F4}
+\definecolor{acadTeal}{HTML}{2A6B5C}
+
+\definecolor{acadAmberFill}{HTML}{FDF8EC}
+\definecolor{acadAmber}{HTML}{9A6715}
+
+\definecolor{acadRedFill}{HTML}{FDF2F2}
+\definecolor{acadRed}{HTML}{A63636}
+
+\definecolor{pixOn}{HTML}{243447}
+\definecolor{pixOff}{HTML}{F8FAFC}
+\definecolor{pixGrid}{HTML}{CBD5E1}
+
+\tikzset{
+  >={Latex[length=2.1mm, width=1.35mm]},
+  edge/.style={->, line width=0.75pt, color=ink, rounded corners=2pt},
+  edgeMuted/.style={->, line width=0.7pt, color=inkMid, rounded corners=2pt},
+  edgeDashed/.style={->, line width=0.7pt, dashed, color=inkMid, rounded corners=2pt},
+  edgeRed/.style={->, line width=0.8pt, color=acadRed, rounded corners=2pt},
+  box/.style={
+    draw=ink!75, fill=white, rounded corners=2pt, line width=0.7pt,
+    align=center, text=ink, font=\sffamily\footnotesize, inner sep=5.5pt
+  },
+  boxSoft/.style={box, fill=bgSoft, draw=inkMid!70},
+  boxBlue/.style={box, draw=acadBlue, fill=acadBlueFill},
+  boxTeal/.style={box, draw=acadTeal, fill=acadTealFill},
+  boxAmber/.style={box, draw=acadAmber, fill=acadAmberFill},
+  boxRed/.style={box, draw=acadRed, fill=acadRedFill},
+  ann/.style={font=\sffamily\scriptsize, text=inkMid, align=center},
+  code/.style={font=\ttfamily\footnotesize, text=ink},
+  codeSm/.style={font=\ttfamily\scriptsize, text=inkMid},
+  tag/.style={
+    rounded corners=1.5pt, inner xsep=3.5pt, inner ysep=1.5pt,
+    font=\sffamily\scriptsize\bfseries
+  }
+}
+
+% Clean white card backdrop so SVGs stay legible on both light and dark themes
+\newcommand{\drawCardBackdrop}[1][8pt]{
+  \begin{scope}[on background layer]
+    \fill[white]
+      ([xshift=-#1, yshift=-#1]current bounding box.south west)
+      rectangle
+      ([xshift=#1, yshift=#1]current bounding box.north east);
+  \end{scope}
+}

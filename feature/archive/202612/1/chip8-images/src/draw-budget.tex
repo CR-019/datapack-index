@@ -1,0 +1,50 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\input{chip8style}
+
+\begin{document}
+\begin{tikzpicture}
+
+  \def\tw{10.5}
+  \pgfmathsetmacro{\wfit}{15 * \tw / 48}
+  \pgfmathsetmacro{\wrem}{3 * \tw / 48}
+
+  \node[ann, anchor=west] at (0, 1.18) {\textbf{Tick $t$ sprite-row budget} (48 rows max)};
+  \node[ann, anchor=west] at (\tw + 0.55, 1.18) {\textbf{Tick $t + 1$}};
+
+  % Three 15-row draws
+  \foreach \i/\s in {1/0, 2/1, 3/2}{
+    \pgfmathsetmacro{\x}{\s * \wfit}
+    \fill[acadTealFill] (\x + 0.02, 0.22) rectangle (\x + \wfit - 0.04, 0.92);
+    \draw[acadTeal, line width=0.7pt] (\x + 0.02, 0.22) rectangle (\x + \wfit - 0.04, 0.92);
+    \node[font=\sffamily\scriptsize, text=acadTeal] at (\x + 0.5*\wfit, 0.57) {\texttt{Dxyn} \#\i\,(15)};
+  }
+
+  % Remaining 3 rows
+  \fill[acadRedFill] (3*\wfit + 0.02, 0.22) rectangle (\tw, 0.92);
+  \draw[acadRed, dashed, line width=0.75pt] (3*\wfit + 0.02, 0.22) rectangle (\tw, 0.92);
+  \node[font=\ttfamily\bfseries\scriptsize, text=acadRed] at (3*\wfit + 0.5*\wrem, 0.57) {3};
+
+  % Tick boundary
+  \draw[ruleGray, dashed, line width=0.7pt] (\tw + 0.28, 1.12) -- (\tw + 0.28, -0.15);
+
+  % Deferred Draw #4 in Tick t+1
+  \fill[acadAmberFill] (\tw + 0.55, 0.22) rectangle (\tw + 2.75, 0.92);
+  \draw[acadAmber, line width=0.8pt] (\tw + 0.55, 0.22) rectangle (\tw + 2.75, 0.92);
+  \node[font=\sffamily\scriptsize\bfseries, text=acadAmber, align=center] at (\tw + 1.65, 0.57) {\texttt{Dxyn} \#4 (15)};
+
+  % Ruler ticks
+  \node[codeSm] at (0.02, 0.0) {0};
+  \node[codeSm] at (\wfit, 0.0) {15};
+  \node[codeSm] at (2*\wfit, 0.0) {30};
+  \node[codeSm] at (3*\wfit, 0.0) {45};
+  \node[codeSm, text=acadRed] at (\tw, 0.0) {48};
+
+  % Deferral arrow
+  \draw[edgeRed]
+    (3*\wfit + 0.5*\wrem, 0.18) -- ++(0, -0.45) -|
+    node[pos=0.25, below=2pt, font=\sffamily\scriptsize, text=acadRed] {15 $>$ 3: hold \texttt{PC}, defer intact}
+    (\tw + 1.65, 0.18);
+
+  \drawCardBackdrop[8pt]
+\end{tikzpicture}
+\end{document}

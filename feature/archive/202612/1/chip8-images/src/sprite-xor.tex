@@ -1,0 +1,85 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\input{chip8style}
+
+\begin{document}
+\begin{tikzpicture}
+
+  \def\xc{0.48}
+  \def\xx{3.05}
+  \def\xy{1.20}
+
+  % Row 1: old = 0xA0 (160)
+  \node[code, anchor=east] at (\xx - 0.22, \xy - 0.21) {old\phantom{s} = 0xA0 (160)};
+  \foreach \b [count=\c from 0] in {1,0,1,0,0,0,0,0} {
+    \pgfmathsetmacro{\px}{\xx + \c*\xc}
+    \ifnum\b=1
+      \fill[pixOn] (\px, \xy-0.42) rectangle (\px+\xc, \xy);
+      \draw[pixGrid, line width=0.45pt] (\px, \xy-0.42) rectangle (\px+\xc, \xy);
+      \node[font=\ttfamily\bfseries\scriptsize, text=white] at (\px+0.5*\xc, \xy-0.21) {1};
+    \else
+      \fill[pixOff] (\px, \xy-0.42) rectangle (\px+\xc, \xy);
+      \draw[pixGrid, line width=0.45pt] (\px, \xy-0.42) rectangle (\px+\xc, \xy);
+      \node[font=\ttfamily\scriptsize, text=inkLight] at (\px+0.5*\xc, \xy-0.21) {0};
+    \fi
+  }
+  \draw[ink!80, line width=0.65pt] (\xx, \xy-0.42) rectangle (\xx + 8*\xc, \xy);
+
+  \node[font=\normalsize, text=inkMid] at (\xx - 0.50, \xy - 0.54) {$\oplus$};
+
+  % Row 2: bits = 0xC0 (192)
+  \node[code, anchor=east] at (\xx - 0.22, \xy - 0.85) {bits = 0xC0 (192)};
+  \foreach \b [count=\c from 0] in {1,1,0,0,0,0,0,0} {
+    \pgfmathsetmacro{\px}{\xx + \c*\xc}
+    \ifnum\b=1
+      \fill[acadBlueFill] (\px, \xy-1.06) rectangle (\px+\xc, \xy-0.64);
+      \draw[acadBlue, line width=0.6pt] (\px, \xy-1.06) rectangle (\px+\xc, \xy-0.64);
+      \node[font=\ttfamily\bfseries\scriptsize, text=acadBlue] at (\px+0.5*\xc, \xy-0.85) {1};
+    \else
+      \fill[white] (\px, \xy-1.06) rectangle (\px+\xc, \xy-0.64);
+      \draw[pixGrid, line width=0.45pt] (\px, \xy-1.06) rectangle (\px+\xc, \xy-0.64);
+      \node[font=\ttfamily\scriptsize, text=inkLight] at (\px+0.5*\xc, \xy-0.85) {0};
+    \fi
+  }
+  \draw[ink!80, line width=0.65pt] (\xx, \xy-1.06) rectangle (\xx + 8*\xc, \xy-0.64);
+
+  % Horizontal rule
+  \draw[ink, line width=0.8pt] (\xx - 0.06, \xy - 1.20) -- (\xx + 8*\xc + 0.06, \xy - 1.20);
+
+  % Row 3: next = 0x60 (96)
+  \node[code, anchor=east] at (\xx - 0.22, \xy - 1.54) {next = 0x60 (\phantom{0}96)};
+  \foreach \b [count=\c from 0] in {0,1,1,0,0,0,0,0} {
+    \pgfmathsetmacro{\px}{\xx + \c*\xc}
+    \ifnum\c=0
+      \fill[acadRedFill] (\px, \xy-1.75) rectangle (\px+\xc, \xy-1.33);
+      \draw[acadRed, line width=0.95pt] (\px, \xy-1.75) rectangle (\px+\xc, \xy-1.33);
+      \node[font=\ttfamily\bfseries\scriptsize, text=acadRed] at (\px+0.5*\xc, \xy-1.54) {0};
+    \else\ifnum\b=1
+      \fill[pixOn] (\px, \xy-1.75) rectangle (\px+\xc, \xy-1.33);
+      \draw[pixGrid, line width=0.45pt] (\px, \xy-1.75) rectangle (\px+\xc, \xy-1.33);
+      \node[font=\ttfamily\bfseries\scriptsize, text=white] at (\px+0.5*\xc, \xy-1.54) {1};
+    \else
+      \fill[pixOff] (\px, \xy-1.75) rectangle (\px+\xc, \xy-1.33);
+      \draw[pixGrid, line width=0.45pt] (\px, \xy-1.75) rectangle (\px+\xc, \xy-1.33);
+      \node[font=\ttfamily\scriptsize, text=inkLight] at (\px+0.5*\xc, \xy-1.54) {0};
+    \fi\fi
+  }
+  \draw[ink!80, line width=0.65pt] (\xx+\xc, \xy-1.75) -- (\xx+8*\xc, \xy-1.75) -- (\xx+8*\xc, \xy-1.33) -- (\xx+\xc, \xy-1.33);
+
+  % Dashed red frame around bit 7 overlap
+  \draw[acadRed, line width=0.85pt, dashed] (\xx - 0.05, \xy + 0.06) rectangle (\xx + \xc + 0.05, \xy - 1.81);
+
+  % Collision indicator below bit 7
+  \draw[edgeRed] (\xx + 0.5*\xc, \xy - 2.16) -- (\xx + 0.5*\xc, \xy - 1.84);
+  \node[font=\ttfamily\scriptsize, text=acadRed, anchor=west] at (\xx + 0.5*\xc - 0.12, \xy - 2.30)
+    {bit 7: 1 $\oplus$ 1 = 0 $\Rightarrow$ VF = 1};
+
+  % Clean math summary box on the right
+  \node[boxRed, anchor=west, align=center, inner sep=6.5pt] at (7.40, \xy - 0.88) {
+    {\ttfamily\bfseries\scriptsize\color{acadRed}old + bits $\neq$ next}\\[3pt]
+    {\ttfamily\scriptsize\color{ink}160 + 192 = 352 $\neq$ 96}\\[2pt]
+    {\scriptsize\sffamily\color{acadRed}collision $\Rightarrow$ \texttt{VF = 1}}
+  };
+
+  \drawCardBackdrop[8pt]
+\end{tikzpicture}
+\end{document}

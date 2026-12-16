@@ -21,13 +21,20 @@ export const sidebar: DefaultTheme.SidebarItem[] = [
     collapsed: false,
     items: [
       { text: '🏠绝赞征稿中！', link: '/feature/_index' },
-          { text: '🌟2026.11', link: '/feature/index/202611' },
+          { text: '🌟2026.12', link: '/feature/index/202612' },
       {
         text: '',  items: [
+          { text: '2026.11', link: '/feature/index/202611' },
           { text: '2026.10', link: '/feature/index/202610' },
-          { text: '2026.09', link: '/feature/index/202609'},
         ]
-      }
+      },
+      {
+        text: '更早',
+        collapsed: true,
+        items: [
+          { text: '2026.09', link: '/feature/index/202609' },
+        ]
+      },
     ]
   },
   {
