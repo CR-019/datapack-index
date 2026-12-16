@@ -208,6 +208,14 @@
         "status": "Confirmed"
     },
     {
+        "id": "260705",
+        "cn_title": "左键交互实体时，总会被视为对交互实体造成了1点伤害",
+        "version": "1.19.4 Pre-release 3",
+        "description": "",
+        "title": "Interaction entities always register that hits on them deal 1 damage, no matter how much damage you would normally be doing",
+        "status": "Confirmed"
+    },
+    {
         "id": "311029",
         "cn_title": "无法在实体谓词的equipment中检查saddle槽位",
         "version": "26.2~26.3",
